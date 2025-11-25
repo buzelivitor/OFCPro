@@ -1,0 +1,45 @@
+{
+  "name": "ofc-pro",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "electron .",
+    "electron:dev": "ELECTRON_START_URL=http://localhost:5173 electron .",
+    "build:electron": "electron-builder",
+    "build:electron:pack": "electron-builder --win --x64 --publish=never"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tesseract.js": "^4.1.1"
+  },
+  "devDependencies": {
+    "vite": "^4.0.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.0"
+  },
+  "build": {
+    "appId": "com.ofc.pro",
+    "productName": "OFC-Pro",
+    "files": [
+      "dist/**",
+      "node_modules/**",
+      "package.json",
+      "public/**",
+      "src/**"
+    ],
+    "directories": {
+      "output": "dist_electron"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "public/icon-256.png"
+    }
+  }
+}

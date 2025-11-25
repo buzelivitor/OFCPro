@@ -1,0 +1,41 @@
+name: Auto Release (Windows EXE)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 18 }
+      - name: Install deps
+        run: npm install
+      - name: Build web (PWA)
+        run: npm run build
+      - name: Build Electron installer
+        run: npm run build:electron:pack
+      - name: Create Release
+        id: create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "OFC-Pro • ${{ github.ref_name }}"
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload artifacts to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: |
+            dist_electron/*.exe
+            dist_electron/*.msi
+            dist_electron/win-unpacked/**
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
